@@ -27,7 +27,7 @@ dependencies:
     path: packages/madd_models
   madd_repository:
     path: packages/madd_repository
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   path_provider: ^2.1.5
 
 dev_dependencies:
