@@ -5,7 +5,6 @@ import 'package:madd_models/madd_models.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_bloc.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_event.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_state.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
 
 import '../helpers/memory_storage.dart';
 

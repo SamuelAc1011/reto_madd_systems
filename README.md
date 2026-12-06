@@ -47,9 +47,9 @@ El archivo queda en `build/app/outputs/flutter-apk/app-production-release.apk`.
 
 ## Decisiones técnicas
 
-- `packages/madd_models` guarda peticiones, respuestas y el personaje de dominio con Freezed, más el contrato `ApiClient` y los errores.
+- `packages/madd_models` guarda peticiones, respuestas y los modelos de dominio con Freezed, incluido el hallazgo, más el contrato `ApiClient` y los errores.
 - `packages/madd_service` implementa ese contrato con Dio y traduce la API.
-- `packages/madd_repository` define `CharacterRepository` y lo implementa. `MaddRepositories` es el único lugar que construye Dio, el servicio y el repositorio. La interfaz solo ve el contrato.
+- `packages/madd_repository` define `CharacterRepository` y `FindingRepository` y los implementa. `MaddRepositories` es el único lugar que construye Dio, el servicio y los repositorios. La interfaz solo ve los contratos.
 
 La sesión, la biblioteca y los hallazgos son `HydratedBloc`. El almacén es un archivo en el directorio de documentos de la app, no un servidor. La llave de cada registro es el celular, así que dos investigadores no mezclan su trabajo en el mismo teléfono.
 
@@ -63,7 +63,7 @@ El código de acceso no sale del dispositivo. `PhoneVerification` compara el có
 flutter test
 dart test --directory packages/madd_models
 dart test --directory packages/madd_service
-dart test --directory packages/madd_repository
+flutter test --directory packages/madd_repository
 ```
 
 El plan de trabajo y la bitácora están en [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md).

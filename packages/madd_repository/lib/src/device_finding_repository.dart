@@ -4,14 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:madd_models/madd_models.dart';
+import 'package:madd_repository/src/finding_repository.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart' as permissions;
-import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
 
-/// Ubicación y fotos reales del dispositivo.
-class DeviceFieldEvidence implements FieldEvidence {
+/// Ubicación, fotos y archivos del dispositivo.
+class DeviceFindingRepository implements FindingRepository {
   /// Usa los plugins de plataforma.
-  DeviceFieldEvidence({ImagePicker? picker})
+  DeviceFindingRepository({ImagePicker? picker})
     : _picker = picker ?? ImagePicker();
 
   final ImagePicker _picker;
@@ -119,10 +120,7 @@ class DeviceFieldEvidence implements FieldEvidence {
   Future<void> openLocationSettings() async {
     await Geolocator.openLocationSettings();
   }
-}
 
-/// Guarda las fotos junto a los documentos de la aplicación.
-class DocumentsEvidenceFiles implements EvidenceFiles {
   @override
   Future<String> copyIntoWorkspace({
     required String phone,

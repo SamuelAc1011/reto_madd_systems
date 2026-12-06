@@ -16,7 +16,6 @@ import 'package:material_ui/material_ui.dart' as _i10;
 import 'package:reto_madd_systems/character/screen/character_detail_screen.dart'
     as _i1;
 import 'package:reto_madd_systems/explorer/screen/explorer_screen.dart' as _i2;
-import 'package:reto_madd_systems/finding/model/finding.dart' as _i11;
 import 'package:reto_madd_systems/finding/screen/finding_detail_screen.dart'
     as _i3;
 import 'package:reto_madd_systems/finding/screen/finding_record_screen.dart'
@@ -95,7 +94,7 @@ class ExplorerRoute extends _i8.PageRouteInfo<void> {
 /// [_i3.FindingDetailScreen]
 class FindingDetailRoute extends _i8.PageRouteInfo<FindingDetailRouteArgs> {
   FindingDetailRoute({
-    required _i11.Finding finding,
+    required _i9.Finding finding,
     _i10.Key? key,
     List<_i8.PageRouteInfo>? children,
   }) : super(
@@ -118,7 +117,7 @@ class FindingDetailRoute extends _i8.PageRouteInfo<FindingDetailRouteArgs> {
 class FindingDetailRouteArgs {
   const FindingDetailRouteArgs({required this.finding, this.key});
 
-  final _i11.Finding finding;
+  final _i9.Finding finding;
 
   final _i10.Key? key;
 

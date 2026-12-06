@@ -21,9 +21,7 @@ dependencies:
   formz: ^0.8.0
   fpdart: ^1.2.0
   freezed_annotation: ^3.1.0
-  geolocator: ^14.0.2
   hydrated_bloc: ^11.0.0
-  image_picker: ^1.2.1
   intl: ^0.20.3
   json_annotation: ^4.12.0
   madd_models:
@@ -32,7 +30,6 @@ dependencies:
     path: packages/madd_repository
   material_ui: ^1.11.1
   path_provider: ^2.1.5
-  permission_handler: ^12.0.1
 
 dev_dependencies:
   auto_route_generator: ^10.6.0

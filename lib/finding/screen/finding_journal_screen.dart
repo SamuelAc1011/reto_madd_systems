@@ -4,12 +4,12 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:madd_models/madd_models.dart';
+import 'package:madd_repository/madd_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reto_madd_systems/app/router/router.gr.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_bloc.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_event.dart';
-import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
 import 'package:reto_madd_systems/session/bloc/session_bloc.dart';
 
@@ -92,7 +92,7 @@ class FindingJournalScreen extends StatelessWidget {
                     FindingRemoved(phone: phone, id: finding.id),
                   );
                   unawaited(
-                    context.read<EvidenceFiles>().deleteIfPresent(photo),
+                    context.read<FindingRepository>().deleteIfPresent(photo),
                   );
                 },
                 child: ListTile(

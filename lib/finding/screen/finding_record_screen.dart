@@ -4,13 +4,13 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:madd_models/madd_models.dart';
+import 'package:madd_repository/madd_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_bloc.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_bloc.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_event.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_state.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_event.dart';
-import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
 import 'package:reto_madd_systems/finding/widget/app_resume_listener.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
 import 'package:reto_madd_systems/session/bloc/session_bloc.dart';
@@ -27,10 +27,8 @@ class FindingRecordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => FindingDraftBloc(
-        evidence: context.read<FieldEvidence>(),
-        files: context.read<EvidenceFiles>(),
-      ),
+      create: (context) =>
+          FindingDraftBloc(repository: context.read<FindingRepository>()),
       child: _FindingRecordView(character: character),
     );
   }

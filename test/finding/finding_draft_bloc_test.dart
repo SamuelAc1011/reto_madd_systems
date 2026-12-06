@@ -4,10 +4,10 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:madd_models/madd_models.dart';
+import 'package:madd_repository/madd_repository.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_bloc.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_event.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_state.dart';
-import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
 
 void main() {
   const rick = Character(
@@ -24,8 +24,7 @@ void main() {
   blocTest<FindingDraftBloc, FindingDraftState>(
     'explains a denied location and does not keep coordinates',
     build: () => FindingDraftBloc(
-      evidence: _FakeEvidence(locationFailure: FieldFailure.locationDenied),
-      files: _MemoryFiles(),
+      repository: _FakeRepository(locationFailure: FieldFailure.locationDenied),
     ),
     act: (bloc) => bloc.add(const FindingLocationRequested()),
     expect: () => const [
@@ -34,16 +33,13 @@ void main() {
     ],
   );
 
-  late _FakeEvidence disabledEvidence;
+  late _FakeRepository disabledEvidence;
 
   blocTest<FindingDraftBloc, FindingDraftState>(
     'disables location without opening a device prompt when it is off',
     build: () {
-      disabledEvidence = _FakeEvidence(access: LocationAccess.disabled);
-      return FindingDraftBloc(
-        evidence: disabledEvidence,
-        files: _MemoryFiles(),
-      );
+      disabledEvidence = _FakeRepository(access: LocationAccess.disabled);
+      return FindingDraftBloc(repository: disabledEvidence);
     },
     act: (bloc) => bloc.add(const FindingLocationRequested()),
     expect: () => const [
@@ -55,8 +51,7 @@ void main() {
   blocTest<FindingDraftBloc, FindingDraftState>(
     'ignores another location request while the service stays off',
     build: () => FindingDraftBloc(
-      evidence: _FakeEvidence(access: LocationAccess.disabled),
-      files: _MemoryFiles(),
+      repository: _FakeRepository(access: LocationAccess.disabled),
     ),
     seed: () => const FindingDraftState(locationStep: LocationStep.disabled),
     act: (bloc) => bloc.add(const FindingLocationRequested()),
@@ -66,8 +61,7 @@ void main() {
   blocTest<FindingDraftBloc, FindingDraftState>(
     'keeps the form open when the camera is cancelled',
     build: () => FindingDraftBloc(
-      evidence: _FakeEvidence(photoFailure: FieldFailure.cancelled),
-      files: _MemoryFiles(),
+      repository: _FakeRepository(photoFailure: FieldFailure.cancelled),
     ),
     act: (bloc) =>
         bloc.add(const FindingPhotoRequested(FindingPhotoSource.camera)),
@@ -76,10 +70,8 @@ void main() {
 
   blocTest<FindingDraftBloc, FindingDraftState>(
     'clears a blocked camera once access is granted again',
-    build: () => FindingDraftBloc(
-      evidence: _FakeEvidence(cameraGranted: true),
-      files: _MemoryFiles(),
-    ),
+    build: () =>
+        FindingDraftBloc(repository: _FakeRepository(cameraGranted: true)),
     seed: () => const FindingDraftState(photoNotice: PhotoNotice.cameraDenied),
     act: (bloc) => bloc.add(const FindingAccessRefreshed()),
     expect: () => const [FindingDraftState()],
@@ -88,8 +80,7 @@ void main() {
   blocTest<FindingDraftBloc, FindingDraftState>(
     'enables location again once the service is back',
     build: () => FindingDraftBloc(
-      evidence: _FakeEvidence(access: LocationAccess.granted),
-      files: _MemoryFiles(),
+      repository: _FakeRepository(access: LocationAccess.granted),
     ),
     seed: () => const FindingDraftState(locationStep: LocationStep.disabled),
     act: (bloc) => bloc.add(const FindingAccessRefreshed()),
@@ -99,11 +90,11 @@ void main() {
 
   test('drops a second location request while the first is running', () async {
     final gate = Completer<void>();
-    final evidence = _FakeEvidence(
+    final evidence = _FakeRepository(
       hold: gate.future,
       locationFailure: FieldFailure.locationDenied,
     );
-    final bloc = FindingDraftBloc(evidence: evidence, files: _MemoryFiles());
+    final bloc = FindingDraftBloc(repository: evidence);
     addTearDown(() async {
       if (!gate.isCompleted) gate.complete();
       await bloc.close();
@@ -126,8 +117,7 @@ void main() {
 
   blocTest<FindingDraftBloc, FindingDraftState>(
     'does not build a finding without a location',
-    build: () =>
-        FindingDraftBloc(evidence: _FakeEvidence(), files: _MemoryFiles()),
+    build: () => FindingDraftBloc(repository: _FakeRepository()),
     act: (bloc) => bloc.add(
       const FindingMaterializeRequested(phone: '5511111111', character: rick),
     ),
@@ -135,8 +125,8 @@ void main() {
   );
 
   test('builds a finding and copies the photo into the workspace', () async {
-    final files = _MemoryFiles();
-    final bloc = FindingDraftBloc(evidence: _FakeEvidence(), files: files);
+    final repository = _FakeRepository();
+    final bloc = FindingDraftBloc(repository: repository);
     addTearDown(bloc.close);
     bloc.add(const FindingLocationRequested());
     await bloc.stream.firstWhere(
@@ -154,14 +144,11 @@ void main() {
     expect(finding?.longitude, -100.3161);
     expect(finding?.photoPath, '5511111111/${finding?.id}');
     expect(finding?.character.name, 'Rick Sanchez');
-    expect(files.copied, finding?.photoPath);
+    expect(repository.copied, finding?.photoPath);
   });
 
   test('keeps the draft when the photo cannot be stored', () async {
-    final bloc = FindingDraftBloc(
-      evidence: _FakeEvidence(),
-      files: _MemoryFiles()..fail = true,
-    );
+    final bloc = FindingDraftBloc(repository: _FakeRepository()..fail = true);
     addTearDown(bloc.close);
     bloc.add(const FindingLocationRequested());
     await bloc.stream.firstWhere(
@@ -180,8 +167,8 @@ void main() {
   });
 }
 
-class _FakeEvidence implements FieldEvidence {
-  _FakeEvidence({
+class _FakeRepository implements FindingRepository {
+  _FakeRepository({
     this.locationFailure,
     this.photoFailure,
     this.access = LocationAccess.denied,
@@ -195,6 +182,8 @@ class _FakeEvidence implements FieldEvidence {
   final bool cameraGranted;
   final Future<void>? hold;
   int locationCalls = 0;
+  bool fail = false;
+  String? copied;
 
   @override
   Future<bool> cameraIsGranted() async => cameraGranted;
@@ -229,11 +218,6 @@ class _FakeEvidence implements FieldEvidence {
     if (failure != null) return Left(failure);
     return const Right('/tmp/evidence.jpg');
   }
-}
-
-class _MemoryFiles implements EvidenceFiles {
-  bool fail = false;
-  String? copied;
 
   @override
   Future<String> copyIntoWorkspace({

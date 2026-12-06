@@ -1,5 +1,7 @@
 import 'package:madd_repository/src/api_character_repository.dart';
 import 'package:madd_repository/src/character_repository.dart';
+import 'package:madd_repository/src/device_finding_repository.dart';
+import 'package:madd_repository/src/finding_repository.dart';
 import 'package:madd_service/madd_service.dart';
 
 /// Punto de composición.
@@ -14,8 +16,12 @@ class MaddRepositories {
     characterRepository = ApiCharacterRepository(
       characterService: CharacterService(client: apiClient),
     );
+    findingRepository = DeviceFindingRepository();
   }
 
   /// Personajes de la API.
   late final CharacterRepository characterRepository;
+
+  /// Ubicación y fotos del dispositivo.
+  late final FindingRepository findingRepository;
 }

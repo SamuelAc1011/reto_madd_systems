@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
+import 'package:madd_models/madd_models.dart';
 
 /// Paso de la ubicación dentro del formulario.
 enum LocationStep {

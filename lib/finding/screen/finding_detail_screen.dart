@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:intl/intl.dart';
+import 'package:madd_models/madd_models.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reto_madd_systems/app/router/router.gr.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
 
 /// Consulta de un hallazgo ya guardado.

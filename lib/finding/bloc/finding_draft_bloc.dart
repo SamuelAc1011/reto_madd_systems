@@ -1,14 +1,14 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:madd_models/madd_models.dart';
+import 'package:madd_repository/madd_repository.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_event.dart';
 import 'package:reto_madd_systems/finding/bloc/finding_draft_state.dart';
-import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
 
 /// Prepara un hallazgo antes de persistirlo.
 class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
   /// Empieza sin ubicación ni foto.
-  FindingDraftBloc({required this._evidence, required this._files})
+  FindingDraftBloc({required this._repository})
     : super(const FindingDraftState()) {
     on<FindingLocationRequested>(_onLocation, transformer: droppable());
     on<FindingPhotoRequested>(_onPhoto, transformer: droppable());
@@ -21,8 +21,7 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
     );
   }
 
-  final FieldEvidence _evidence;
-  final EvidenceFiles _files;
+  final FindingRepository _repository;
 
   Future<void> _onLocation(
     FindingLocationRequested event,
@@ -30,14 +29,14 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
   ) async {
     if (!state.locationActionEnabled) return;
 
-    final access = await _evidence.peekLocation();
+    final access = await _repository.peekLocation();
     if (access == LocationAccess.disabled) {
       emit(state.copyWith(locationStep: LocationStep.disabled, clearFix: true));
       return;
     }
 
     emit(state.copyWith(locationStep: LocationStep.loading, clearNotice: true));
-    final result = await _evidence.currentLocation();
+    final result = await _repository.currentLocation();
     result.fold(
       (failure) => emit(
         state.copyWith(
@@ -66,8 +65,8 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
     Emitter<FindingDraftState> emit,
   ) async {
     final result = await switch (event.source) {
-      FindingPhotoSource.camera => _evidence.takePhoto(),
-      FindingPhotoSource.gallery => _evidence.pickPhoto(),
+      FindingPhotoSource.camera => _repository.takePhoto(),
+      FindingPhotoSource.gallery => _repository.pickPhoto(),
     };
     result.fold(
       (failure) => emit(state.copyWith(photoNotice: _noticeFor(failure))),
@@ -81,8 +80,8 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
     Emitter<FindingDraftState> emit,
   ) async {
     if (state.locationStep == LocationStep.loading) return;
-    final access = await _evidence.peekLocation();
-    final cameraGranted = await _evidence.cameraIsGranted();
+    final access = await _repository.peekLocation();
+    final cameraGranted = await _repository.cameraIsGranted();
     var next = state;
     if (_locationIsBlocked(state.locationStep)) {
       next = next.copyWith(
@@ -119,7 +118,7 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
     final source = state.photoPath;
     if (source != null) {
       try {
-        stored = await _files.copyIntoWorkspace(
+        stored = await _repository.copyIntoWorkspace(
           phone: event.phone,
           findingId: id,
           sourcePath: source,
@@ -150,14 +149,14 @@ class FindingDraftBloc extends Bloc<FindingDraftEvent, FindingDraftState> {
     FindingAppSettingsRequested event,
     Emitter<FindingDraftState> emit,
   ) {
-    return _evidence.openAppSettings();
+    return _repository.openAppSettings();
   }
 
   Future<void> _onLocationSettings(
     FindingLocationSettingsRequested event,
     Emitter<FindingDraftState> emit,
   ) {
-    return _evidence.openLocationSettings();
+    return _repository.openLocationSettings();
   }
 }
 

@@ -1,4 +1,4 @@
-import 'package:reto_madd_systems/finding/model/finding.dart';
+import 'package:madd_models/madd_models.dart';
 
 /// Eventos de los hallazgos locales.
 sealed class FindingEvent {

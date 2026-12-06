@@ -5,13 +5,20 @@ publish_to: none
 
 environment:
   sdk: ^3.13.0
+  flutter: ^3.47.0
 
 dependencies:
+  flutter:
+    sdk: flutter
   fpdart: ^1.2.0
+  geolocator: ^14.0.2
+  image_picker: ^1.2.1
   madd_models:
     path: ../madd_models
   madd_service:
     path: ../madd_service
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
 
 dev_dependencies:
   mocktail: ^1.0.5

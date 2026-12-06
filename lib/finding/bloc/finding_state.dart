@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:reto_madd_systems/finding/model/finding.dart';
+import 'package:madd_models/madd_models.dart';
 
 part 'finding_state.freezed.dart';
 part 'finding_state.g.dart';

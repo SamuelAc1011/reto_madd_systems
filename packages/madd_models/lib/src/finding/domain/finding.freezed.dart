@@ -17,7 +17,7 @@ T _$identity<T>(T value) => value;
 mixin _$Finding {
 
 /// Identificador local.
- String get id;/// Personaje al que pertenece la evidencia.
+ String get id;/// Personaje al que pertenece el hallazgo.
  Character get character;/// Latitud del dispositivo en el momento del registro.
  double get latitude;/// Longitud del dispositivo en el momento del registro.
  double get longitude;/// Momento en que se guardó.
@@ -240,7 +240,7 @@ class _Finding implements Finding {
 
 /// Identificador local.
 @override final  String id;
-/// Personaje al que pertenece la evidencia.
+/// Personaje al que pertenece el hallazgo.
 @override final  Character character;
 /// Latitud del dispositivo en el momento del registro.
 @override final  double latitude;

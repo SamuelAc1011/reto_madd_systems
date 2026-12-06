@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:madd_models/madd_models.dart';
+import 'package:madd_models/src/character/domain/character.dart';
 
 part 'finding.freezed.dart';
 part 'finding.g.dart';
@@ -14,7 +14,7 @@ abstract class Finding with _$Finding {
     /// Identificador local.
     required String id,
 
-    /// Personaje al que pertenece la evidencia.
+    /// Personaje al que pertenece el hallazgo.
     required Character character,
 
     /// Latitud del dispositivo en el momento del registro.
