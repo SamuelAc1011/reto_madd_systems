@@ -38,3 +38,38 @@ Problemas que plantea el reto:
 8. Dificultad: Flutter 3.47 movió Material a `material_ui` y los delegados de `flutter_localizations` ya no satisfacen ese tipo. Forzar el locale `es` con los delegados generados dejaba el `TextField` sin `MaterialLocalizations`. La app ahora registra los delegados de `material_ui` y `cupertino_ui`, que sí cubren español.
 
 9. Dificultad: Freezed 4.0.3 no resuelve junto a `auto_route_generator` 10.6.0. El proyecto usa Freezed 4.0.1.
+
+## Plan de la fase 2
+
+Problemas nuevos:
+
+1. Un personaje relevante no tenía lugar ni evidencia fotográfica.
+2. La ubicación puede estar apagada y los permisos de ubicación o cámara pueden negarse, bloquearse o cambiar mientras la app está abierta.
+3. La cámara y el selector de imágenes se pueden cancelar.
+4. El reporte tiene que seguir en el dispositivo sin red, y no puede mezclarse con el de otro celular.
+
+| Prioridad | Tarea | Esfuerzo |
+| --- | --- | --- |
+| Alta | Modelo local del hallazgo y `FindingBloc` separado por celular | 1.5 h |
+| Alta | Lectura de ubicación real, con servicio apagado y permiso negado o bloqueado | 1 h |
+| Alta | Foto de cámara o galería, cancelación y copia al almacenamiento de la app | 1 h |
+| Media | Pestaña de consulta y ficha del hallazgo sin conexión | 1 h |
+| Media | Pruebas de permisos simulados, cancelación y separación por celular | 1 h |
+
+## Bitácora de la fase 2
+
+1. El hallazgo no pasa por la API. `Finding` vive en la app, con el `Character` ya guardado, latitud, longitud, fecha y la ruta de la foto. `FindingBloc` extiende `HydratedBloc` y usa el celular como llave, igual que la biblioteca. Cerrar sesión no borra esos registros.
+
+2. La ubicación solo se pide al pulsar **Obtener ubicación**. Si el servicio está apagado, si el permiso se niega o si queda bloqueado, el formulario explica el caso y ofrece ajustes. No se inventa una coordenada y no se guarda el hallazgo sin una lectura real. Al volver del sistema, el cubit relee el permiso sin abrir otro diálogo.
+
+3. La cámara pide su permiso en el momento de tomar la foto. La galería usa el selector del sistema, así que no se declara un permiso amplio de almacenamiento. Cancelar deja el formulario como estaba. La foto es opcional para que un permiso negado no deje al investigador sin poder registrar el lugar.
+
+4. La foto se copia a `findings/<celular>/<id>.jpg` dentro de los documentos de la app. El archivo temporal del selector no se usa como evidencia durable. Si esa copia falla, el hallazgo no se guarda y se puede reintentar.
+
+5. Dificultad: con la ubicación apagada, `getCurrentPosition` abre el diálogo de ajustes de Google Play Services y una segunda lectura lo cierra al instante. El formulario ahora es un bloc con `droppable`: mientras hay una lectura, las siguientes se descartan. Si el servicio está apagado no se llama a la plataforma, el botón queda inactivo y solo vuelve a activarse cuando ese estado cambia. La lectura usa el `LocationManager` del sistema para no mostrar ese diálogo.
+
+## Pruebas de la fase 2
+
+- `test/finding/finding_draft_bloc_test.dart` simula ubicación denegada, servicio apagado, una segunda petición descartada mientras la primera sigue en curso, cancelación de cámara, permiso que vuelve a concederse, guardado con foto y fallo al copiar la foto. No abre diálogos reales.
+- `test/finding/finding_bloc_test.dart` comprueba que dos celulares no comparten hallazgos y que el JSON local restaura coordenadas, fecha, personaje y ruta de la foto.
+- En un teléfono o emulador: negar ubicación, bloquearla y abrirla desde ajustes; apagar la ubicación del sistema; cancelar cámara y galería; guardar con y sin foto; activar modo avión y reabrir la app; entrar con otro celular y confirmar que la lista está vacía.

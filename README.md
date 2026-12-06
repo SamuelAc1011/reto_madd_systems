@@ -9,6 +9,7 @@ Aplicación para que un investigador encuentre personajes de Rick and Morty, con
 - La búsqueda usa la API pública `https://rickandmortyapi.com/`.
 - Los personajes guardados viven en el dispositivo con `hydrated_bloc` y se pueden abrir sin conexión. Si la ficha no puede refrescarse, se muestra la copia local y se dice por qué.
 - Una búsqueda sin coincidencias y un fallo de red muestran mensajes distintos.
+- Desde la ficha se registra un hallazgo con la ubicación real del dispositivo y, si se quiere, una foto de la cámara o de la galería. El hallazgo queda en la pestaña Hallazgos de ese celular y se puede abrir sin conexión.
 
 ## Cómo correrla
 
@@ -28,13 +29,31 @@ flutter build apk --debug --flavor development --target lib/main_development.dar
 
 El archivo queda en `build/app/outputs/flutter-apk/app-development-debug.apk`.
 
+Para el APK de release, firmado con el keystore local de `android/key.properties`:
+
+```sh
+flutter build apk --release --flavor production --target lib/main_production.dart
+```
+
+El archivo queda en `build/app/outputs/flutter-apk/app-production-release.apk`.
+
+## Cómo probar un hallazgo
+
+1. Entra con un celular de 10 dígitos. El código son sus últimos 4.
+2. Busca un personaje y abre su ficha. Pulsa **Registrar hallazgo**.
+3. **Obtener ubicación** pide el permiso solo en ese momento. Si lo niegas, si lo bloqueas o si la ubicación del teléfono está apagada, la pantalla lo explica y no guarda coordenadas inventadas. Desde ahí puedes abrir ajustes o volver a intentarlo. Al regresar a la app, el mensaje se actualiza si el permiso cambió.
+4. **Tomar foto** pide la cámara. **Elegir de la galería** abre el selector del sistema. Cancelar cualquiera de las dos deja el formulario abierto. La foto es opcional: sin ella igual se puede guardar el hallazgo si ya hay ubicación.
+5. **Guardar hallazgo** copia la foto al almacenamiento de la app y deja el registro en la pestaña **Hallazgos**. Cierra la app o ponla en modo avión: el hallazgo, la fecha, las coordenadas y la foto siguen ahí. Otro celular no ve ese registro.
+
 ## Decisiones técnicas
 
 - `packages/madd_models` guarda peticiones, respuestas y el personaje de dominio con Freezed, más el contrato `ApiClient` y los errores.
 - `packages/madd_service` implementa ese contrato con Dio y traduce la API.
 - `packages/madd_repository` define `CharacterRepository` y lo implementa. `MaddRepositories` es el único lugar que construye Dio, el servicio y el repositorio. La interfaz solo ve el contrato.
 
-La sesión y la biblioteca son `HydratedBloc`. El almacén es un archivo en el directorio de documentos de la app, no un servidor. La llave de cada registro es el celular, así que dos investigadores no mezclan su trabajo en el mismo teléfono.
+La sesión, la biblioteca y los hallazgos son `HydratedBloc`. El almacén es un archivo en el directorio de documentos de la app, no un servidor. La llave de cada registro es el celular, así que dos investigadores no mezclan su trabajo en el mismo teléfono.
+
+La ubicación se lee con `geolocator` solo cuando el investigador la pide, nunca en segundo plano. La cámara usa `permission_handler` antes de abrirse. La galería usa el selector del sistema y no pide un permiso de almacenamiento por adelantado. La foto elegida se copia a `findings/<celular>/` para que no dependa del archivo temporal del selector.
 
 El código de acceso no sale del dispositivo. `PhoneVerification` compara el código con los últimos cuatro dígitos del número ya normalizado.
 
