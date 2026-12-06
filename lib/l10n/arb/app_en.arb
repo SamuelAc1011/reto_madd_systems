@@ -48,5 +48,40 @@
     }
   },
   "cacheNotice": "No connection. Showing the copy saved on this device.",
-  "loadMore": "Load more"
+  "loadMore": "Load more",
+  "findingsTitle": "Findings",
+  "findingsEmpty": "You have not recorded a finding yet.",
+  "findingsHint": "The place, date and photo stay on this device and belong only to this phone. They remain available offline.",
+  "recordFinding": "Record finding",
+  "recordTitle": "Field finding",
+  "locationIdle": "Saving asks for the device's real location. We do not track location in the background.",
+  "locationAction": "Get location",
+  "locationReady": "Location recorded",
+  "locationDenied": "Without location permission we cannot store the place. Grant it and try again.",
+  "locationPermanent": "Location permission is blocked. Enable it in system settings and return to the app.",
+  "locationDisabled": "Device location is turned off. Turn it on to record the finding.",
+  "locationUnavailable": "We could not read the location. Try again with a signal.",
+  "locationRestored": "Location access changed. Get it again to store it on the finding.",
+  "openSettings": "Open settings",
+  "openLocationSettings": "Turn on location",
+  "cameraAction": "Take photo",
+  "galleryAction": "Choose from gallery",
+  "photoHint": "The photo is optional. If you cancel or deny permission, the finding can still be saved with the location.",
+  "photoCancelled": "You cancelled the photo. You can try again.",
+  "cameraDenied": "Without camera permission we cannot take the photo. The finding can still be saved.",
+  "cameraPermanent": "Camera permission is blocked. Enable it in settings or save the finding without a photo.",
+  "galleryDenied": "The image could not be read. If the system denied access, enable it in settings.",
+  "galleryPermanent": "Photo access is blocked. Enable it in settings or save the finding without a photo.",
+  "photoStoreFailed": "We could not copy the photo into the app storage. Try again.",
+  "saveFinding": "Save finding",
+  "coordinatesLabel": "{latitude}, {longitude}",
+  "@coordinatesLabel": {
+    "placeholders": {
+      "latitude": {"type": "String"},
+      "longitude": {"type": "String"}
+    }
+  },
+  "noPhoto": "No photographic evidence.",
+  "missingPhoto": "The photo is no longer on the device.",
+  "findingCharacter": "Character"
 }

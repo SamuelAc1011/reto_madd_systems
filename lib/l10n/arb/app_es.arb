@@ -48,5 +48,40 @@
     }
   },
   "cacheNotice": "Sin conexión. Mostramos la copia guardada en este dispositivo.",
-  "loadMore": "Cargar más"
+  "loadMore": "Cargar más",
+  "findingsTitle": "Hallazgos",
+  "findingsEmpty": "Aún no registras hallazgos.",
+  "findingsHint": "El lugar, la fecha y la foto quedan en este dispositivo y pertenecen solo a este celular. Se pueden consultar sin conexión.",
+  "recordFinding": "Registrar hallazgo",
+  "recordTitle": "Hallazgo en campo",
+  "locationIdle": "Al guardar pedimos la ubicación real del dispositivo. No usamos una ubicación de fondo.",
+  "locationAction": "Obtener ubicación",
+  "locationReady": "Ubicación registrada",
+  "locationDenied": "Sin el permiso de ubicación no podemos guardar el lugar. Puedes concederlo e intentarlo de nuevo.",
+  "locationPermanent": "El permiso de ubicación está bloqueado. Actívalo en los ajustes del sistema y vuelve a la app.",
+  "locationDisabled": "La ubicación del dispositivo está apagada. Enciéndela para registrar el hallazgo.",
+  "locationUnavailable": "No pudimos leer la ubicación. Inténtalo de nuevo con la señal activa.",
+  "locationRestored": "El acceso a la ubicación cambió. Vuelve a obtenerla para guardarla en el hallazgo.",
+  "openSettings": "Abrir ajustes",
+  "openLocationSettings": "Activar ubicación",
+  "cameraAction": "Tomar foto",
+  "galleryAction": "Elegir de la galería",
+  "photoHint": "La foto es opcional. Si cancelas o niegas el permiso, el hallazgo puede guardarse solo con la ubicación.",
+  "photoCancelled": "Cancelaste la foto. Puedes intentarlo de nuevo.",
+  "cameraDenied": "Sin permiso de cámara no podemos tomar la foto. El hallazgo sigue pudiendo guardarse.",
+  "cameraPermanent": "El permiso de cámara está bloqueado. Actívalo en ajustes o guarda el hallazgo sin foto.",
+  "galleryDenied": "No se pudo leer la imagen. Si el sistema negó el acceso, actívalo en ajustes.",
+  "galleryPermanent": "El acceso a las imágenes está bloqueado. Actívalo en ajustes o guarda el hallazgo sin foto.",
+  "photoStoreFailed": "No pudimos copiar la foto al almacenamiento de la app. Inténtalo de nuevo.",
+  "saveFinding": "Guardar hallazgo",
+  "coordinatesLabel": "{latitude}, {longitude}",
+  "@coordinatesLabel": {
+    "placeholders": {
+      "latitude": {"type": "String"},
+      "longitude": {"type": "String"}
+    }
+  },
+  "noPhoto": "Sin evidencia fotográfica.",
+  "missingPhoto": "La foto ya no está en el dispositivo.",
+  "findingCharacter": "Personaje"
 }
