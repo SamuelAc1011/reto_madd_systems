@@ -52,6 +52,12 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>La ubicación se usa solo al registrar un hallazgo, para guardar el lugar donde se encontró el personaje.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>La cámara se usa para anexar una foto al hallazgo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La galería se usa para anexar una foto que ya está en el dispositivo.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
