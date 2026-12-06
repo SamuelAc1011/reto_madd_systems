@@ -11,5 +11,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: VerifyRoute.page),
     AutoRoute(page: ExplorerRoute.page),
     AutoRoute(page: CharacterDetailRoute.page),
+    AutoRoute(page: FindingRecordRoute.page),
+    AutoRoute(page: FindingDetailRoute.page),
   ];
 }
