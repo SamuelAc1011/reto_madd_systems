@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:madd_models/madd_models.dart';
 import 'package:madd_repository/madd_repository.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reto_madd_systems/app/router/router.gr.dart';
 import 'package:reto_madd_systems/character/character_labels.dart';
 import 'package:reto_madd_systems/character/cubit/character_detail_cubit.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
@@ -67,7 +70,7 @@ class _CharacterDetailView extends StatelessWidget {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
             sliver: SliverList.builder(
-              itemCount: 8,
+              itemCount: 9,
               itemBuilder: (context, index) {
                 return switch (index) {
                   0 when detail.refreshing => const LinearProgressIndicator(),
@@ -104,7 +107,7 @@ class _CharacterDetailView extends StatelessWidget {
                     l10n.episodeCount(character.episodeUrls.length),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  _ => Padding(
+                  7 => Padding(
                     padding: const EdgeInsets.only(top: 24),
                     child: FilledButton.icon(
                       onPressed: phone == null
@@ -121,6 +124,20 @@ class _CharacterDetailView extends StatelessWidget {
                         saved ? Icons.bookmark : Icons.bookmark_add_outlined,
                       ),
                       label: Text(saved ? l10n.savedAction : l10n.saveAction),
+                    ),
+                  ),
+                  _ => Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        unawaited(
+                          context.router.push(
+                            FindingRecordRoute(character: character),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.add_location_alt_outlined),
+                      label: Text(l10n.recordFinding),
                     ),
                   ),
                 };

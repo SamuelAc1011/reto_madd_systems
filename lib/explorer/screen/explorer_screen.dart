@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reto_madd_systems/app/router/router.gr.dart';
 import 'package:reto_madd_systems/explorer/cubit/explorer_cubit.dart';
+import 'package:reto_madd_systems/finding/screen/finding_journal_screen.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
 import 'package:reto_madd_systems/library/screen/library_screen.dart';
 import 'package:reto_madd_systems/search/screen/search_screen.dart';
@@ -67,6 +68,7 @@ class _ExplorerView extends StatelessWidget {
             children: [
               SearchScreen(initialQuery: lastQuery),
               const LibraryScreen(),
+              const FindingJournalScreen(),
             ],
           ),
           bottomNavigationBar: NavigationBar(
@@ -81,6 +83,11 @@ class _ExplorerView extends StatelessWidget {
                 icon: const Icon(Icons.bookmark_outline),
                 selectedIcon: const Icon(Icons.bookmark),
                 label: l10n.savedTitle,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.place_outlined),
+                selectedIcon: const Icon(Icons.place),
+                label: l10n.findingsTitle,
               ),
             ],
           ),

@@ -6,6 +6,9 @@ import 'package:madd_repository/madd_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reto_madd_systems/app/router/router.dart';
 import 'package:reto_madd_systems/app/view/theme.dart';
+import 'package:reto_madd_systems/finding/bloc/finding_bloc.dart';
+import 'package:reto_madd_systems/finding/evidence/device_field_evidence.dart';
+import 'package:reto_madd_systems/finding/evidence/field_evidence.dart';
 import 'package:reto_madd_systems/l10n/l10n.dart';
 import 'package:reto_madd_systems/library/bloc/library_bloc.dart';
 import 'package:reto_madd_systems/session/bloc/session_bloc.dart';
@@ -22,12 +25,21 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<CharacterRepository>.value(
-      value: repositories.characterRepository,
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CharacterRepository>.value(
+          value: repositories.characterRepository,
+        ),
+        RepositoryProvider<FieldEvidence>(create: (_) => DeviceFieldEvidence()),
+        RepositoryProvider<EvidenceFiles>(
+          create: (_) => DocumentsEvidenceFiles(),
+        ),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => SessionBloc()),
           BlocProvider(create: (_) => LibraryBloc()),
+          BlocProvider(create: (_) => FindingBloc()),
         ],
         child: MaterialApp.router(
           locale: const Locale('es'),
